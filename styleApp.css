@@ -1,0 +1,53 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0a0f14;
+    color: #e6f1ff;
+}
+
+header {
+    background: #111827;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 15px;
+    padding: 15px;
+}
+
+.screen {
+    grid-row: span 2;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.camera-view {
+    width: 90%;
+    height: 90%;
+    border: 2px solid #1f6feb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.controls button {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 10px;
+    background: #1f6feb;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.telemetry {
+    background: #111827;
+    padding: 10px;
+}
