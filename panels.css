@@ -1,0 +1,22 @@
+.panel {
+  background: linear-gradient(#1f2630, #141920);
+  border: 1px solid var(--border-panel);
+  border-radius: 4px;
+  color: var(--text-main);
+}
+
+.panel-header {
+  background: #2a313c;
+  padding: 6px 10px;
+  font-weight: bold;
+  border-bottom: 1px solid var(--border-panel);
+}
+
+.panel-section {
+  padding: 8px 10px;
+  border-bottom: 1px solid #2a313c;
+}
+
+.panel-section:last-child {
+  border-bottom: none;
+}
