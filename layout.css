@@ -1,0 +1,14 @@
+.sim-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+}
+
+.map-view, .video-view {
+  position: relative;
+  border: 1px solid #2a313c;
+}
+
+.video-view {
+  background: black;
+}
