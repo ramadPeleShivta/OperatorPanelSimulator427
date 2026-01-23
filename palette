@@ -1,0 +1,14 @@
+:root {
+--bg-main: #0b0f14;
+--bg-panel: #1a1f26;
+--bg-panel-light: #232a33;
+--border-panel: #3a414b;
+--accent-blue: #3aa3ff;
+--accent-green: #3cff3c;
+--accent-yellow: #f4d03f;
+--accent-red: #ff4d4d;
+--text-main: #e6eef7;
+--text-dim: #9aa4af;
+--hud-green: #2cff2c;
+--hud-blue: #4aa3ff;
+}
