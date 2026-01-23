@@ -1,0 +1,19 @@
+.ctrl-btn {
+background: linear-gradient(#2b323d, #1a1f26);
+border: 1px solid #4b5563;
+border-radius: 6px;
+width: 52px;
+height: 52px;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+}
+.ctrl-btn.active {
+box-shadow: 0 0 10px var(--accent-blue);
+border-color: var(--accent-blue);
+}
+.ctrl-btn img {
+width: 26px;
+height: 26px;
+}
