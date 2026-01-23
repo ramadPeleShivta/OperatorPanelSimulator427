@@ -1,0 +1,17 @@
+.hud {
+position: absolute;
+color: var(--hud-green);
+font-family: 'Consolas'
+, monospace;
+font-size: 14px;
+text-shadow: 0 0 4px rgba(44,255,44,0.6);
+}
+.hud .label {
+color: var(--text-dim);
+font-size: 12px;
+}
+.hud-box {
+border: 1px solid var(--hud-green);
+padding: 4px 6px;
+margin-bottom: 4px;
+}
