@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+סימולטור | title>Skylark<
+>title/< מפעיל
+מגש
+<link rel="stylesheet" href="graphics/palette.css">
+<link rel="stylesheet" href="graphics/hud.css">
+<link rel="stylesheet" href="graphics/panels.css">
+<link rel="stylesheet" href="graphics/buttons.css">
+<link rel="stylesheet" href="graphics/telemetry-bar.css">
+<link rel="stylesheet" href="graphics/layout.css">
+</head>
+<body style="background: var(--bg-main); color: var(--text-main);">
+<header class="panel">
+<div class="panel-header">
+Skylark – מפעיל
+מגש
+סימולטור
+</div>
+</header>
+<div class="sim-layout" style="height: calc(100vh - 60px);">
+>-- מפה --!<
+<div class="map-view">
+<div class="hud" style="top:10px; left:10px;">
+<div class="hud-box">N ######</div>
+<div class="hud-box">E ######</div>
+</div>
+</div>
+>-- וידאו --!<
+<div class="video-view">
+<div class="hud" style="top:10px; right:10px;">
+<div class="hud-box">FOV 12°</div>
+<div class="hud-box">AZ 245°</div>
+</div>
+פאנל --!<
+>-- ימני
+<div class="panel" style="position:absolute; right:10px; top:80px; width:280px;">
+תחנה >"div class="panel-header<
+>div/< קרקעית
+<div class="panel-section">מצב: <span id="status">כבוי</span></div>
+כלי >"div class="panel-section<
+473146 </div>
+טיס:
+רשת >"div class="panel-section<
+>div/< מבצעית
+</div>
+</div>
+</div>
+שורת --!<
+>-- טלמטריה
+<div class="telemetry-bar">
+<div class="telemetry-cell">
+גובה
+<div class="telemetry-value" id="altitude">0</div>
+</div>
+<div class="telemetry-cell">
+מהירות
+<div class="telemetry-value" id="speed">0</div>
+</div>
+<div class="telemetry-cell">
+סוללה
+<div class="telemetry-value">48.5v</div>
+</div>
+</div>
+כפתורי --!<
+>-- שליטה
+<div style="position:absolute; bottom:90px; left:20px; display:flex; gap:10px;">
+<div class="ctrl-btn" onclick="toggleEngine()">
+<img src="graphics/icons/uav.svg">
+</div>
+<div class="ctrl-btn" onclick="takeOff()">
+▲
+</div>
+<div class="ctrl-btn" onclick="land()">
+▼
+</div>
+<div class="ctrl-btn" onclick="emergency()">
+!
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
