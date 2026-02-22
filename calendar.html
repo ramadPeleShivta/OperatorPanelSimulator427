@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar</title>
+  <style>
+    /* ── Design Tokens ─────────────────────────────────────── */
+    :root {
+      --bg-main:         #0b0f14;
+      --bg-panel:        #1a1f26;
+      --bg-panel-light:  #232a33;
+      --border-panel:    #3a414b;
+      --accent-blue:     #3aa3ff;
+      --accent-green:    #3cff3c;
+      --accent-yellow:   #f4d03f;
+      --accent-red:      #ff4d4d;
+      --text-main:       #e6eef7;
+      --text-dim:        #9aa4af;
+      --radius:          6px;
+    }
+
+    /* ── Reset & Base ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── Calendar Shell ────────────────────────────────────── */
+    .calendar {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-panel);
+      border-radius: var(--radius);
+      width: 360px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .55);
+    }
+
+    /* ── Header ────────────────────────────────────────────── */
+    .cal-header {
+      background: var(--bg-panel-light);
+      border-bottom: 1px solid var(--border-panel);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cal-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      color: var(--accent-blue);
+      flex: 1;
+      text-align: center;
+    }
+
+    .nav-btn {
+      background: none;
+      border: 1px solid var(--border-panel);
+      border-radius: var(--radius);
+      color: var(--text-dim);
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color .15s, border-color .15s, background .15s;
+    }
+
+    .nav-btn:hover {
+      color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      background: rgba(58, 163, 255, .08);
+    }
+
+    /* ── Today Button ──────────────────────────────────────── */
+    .today-btn {
+      display: block;
+      margin: 12px auto 0;
+      padding: 6px 18px;
+      background: none;
+      border: 1px solid var(--accent-blue);
+      border-radius: var(--radius);
+      color: var(--accent-blue);
+      font-size: .8rem;
+      letter-spacing: .06em;
+      cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+
+    .today-btn:hover {
+      background: var(--accent-blue);
+      color: var(--bg-main);
+    }
+
+    /* ── Body ──────────────────────────────────────────────── */
+    .cal-body {
+      padding: 16px 16px 20px;
+    }
+
+    /* ── Day-of-week row ───────────────────────────────────── */
+    .day-names {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      margin-bottom: 8px;
+    }
+
+    .day-name {
+      text-align: center;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      padding: 4px 0;
+    }
+
+    /* ── Date Grid ─────────────────────────────────────────── */
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .day-cell {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      font-size: .85rem;
+      cursor: pointer;
+      position: relative;
+      transition: background .15s, color .15s;
+      border: 1px solid transparent;
+      color: var(--text-main);
+    }
+
+    .day-cell:hover:not(.empty):not(.today):not(.selected) {
+      background: var(--bg-panel-light);
+      border-color: var(--border-panel);
+    }
+
+    .day-cell.empty {
+      cursor: default;
+    }
+
+    /* Weekend columns (0 = Sun, 6 = Sat) */
+    .day-cell.weekend {
+      color: var(--text-dim);
+    }
+
+    /* Today */
+    .day-cell.today {
+      background: rgba(58, 163, 255, .15);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    /* Selected */
+    .day-cell.selected {
+      background: var(--accent-blue);
+      color: var(--bg-main);
+      font-weight: 700;
+    }
+
+    .day-cell.today.selected {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: var(--bg-main);
+    }
+
+    /* ── Footer / Selected Date Display ────────────────────── */
+    .cal-footer {
+      border-top: 1px solid var(--border-panel);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cal-footer-label {
+      font-size: .72rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .cal-footer-value {
+      font-size: .82rem;
+      color: var(--accent-green);
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+  </style>
+</head>
+<body>
+
+<div class="calendar">
+
+  <!-- Header -->
+  <div class="cal-header">
+    <button class="nav-btn" id="prevBtn" aria-label="Previous month">&#8249;</button>
+    <span class="cal-title" id="calTitle"></span>
+    <button class="nav-btn" id="nextBtn" aria-label="Next month">&#8250;</button>
+  </div>
+
+  <!-- Body -->
+  <div class="cal-body">
+    <!-- Day names -->
+    <div class="day-names">
+      <div class="day-name">Su</div>
+      <div class="day-name">Mo</div>
+      <div class="day-name">Tu</div>
+      <div class="day-name">We</div>
+      <div class="day-name">Th</div>
+      <div class="day-name">Fr</div>
+      <div class="day-name">Sa</div>
+    </div>
+
+    <!-- Day cells injected by JS -->
+    <div class="day-grid" id="dayGrid"></div>
+
+    <button class="today-btn" id="todayBtn">TODAY</button>
+  </div>
+
+  <!-- Footer -->
+  <div class="cal-footer">
+    <span class="cal-footer-label">Selected:</span>
+    <span class="cal-footer-value" id="selectedDisplay">—</span>
+  </div>
+
+</div>
+
+<script>
+  (() => {
+    const MONTHS = [
+      'January','February','March','April','May','June',
+      'July','August','September','October','November','December'
+    ];
+
+    const now        = new Date();
+    let viewYear     = now.getFullYear();
+    let viewMonth    = now.getMonth();   // 0-indexed
+    let selectedDate = null;             // Date object or null
+
+    const titleEl    = document.getElementById('calTitle');
+    const gridEl     = document.getElementById('dayGrid');
+    const displayEl  = document.getElementById('selectedDisplay');
+
+    function formatDisplay(d) {
+      return `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+    }
+
+    function isSameDay(a, b) {
+      return a && b &&
+        a.getFullYear() === b.getFullYear() &&
+        a.getMonth()    === b.getMonth()    &&
+        a.getDate()     === b.getDate();
+    }
+
+    function render() {
+      titleEl.textContent = `${MONTHS[viewMonth]} ${viewYear}`;
+
+      const firstDay = new Date(viewYear, viewMonth, 1).getDay(); // 0=Sun
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+      gridEl.innerHTML = '';
+
+      // Leading empty cells
+      for (let i = 0; i < firstDay; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'day-cell empty';
+        gridEl.appendChild(cell);
+      }
+
+      // Day cells
+      for (let d = 1; d <= daysInMonth; d++) {
+        const date = new Date(viewYear, viewMonth, d);
+        const cell = document.createElement('div');
+
+        const classes = ['day-cell'];
+        if (date.getDay() === 0 || date.getDay() === 6) classes.push('weekend');
+        if (isSameDay(date, now))           classes.push('today');
+        if (isSameDay(date, selectedDate))  classes.push('selected');
+
+        cell.className = classes.join(' ');
+        cell.textContent = d;
+
+        cell.addEventListener('click', () => {
+          selectedDate = date;
+          displayEl.textContent = formatDisplay(date);
+          render();
+        });
+
+        gridEl.appendChild(cell);
+      }
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (viewMonth === 0) { viewMonth = 11; viewYear--; }
+      else viewMonth--;
+      render();
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (viewMonth === 11) { viewMonth = 0; viewYear++; }
+      else viewMonth++;
+      render();
+    });
+
+    document.getElementById('todayBtn').addEventListener('click', () => {
+      viewYear  = now.getFullYear();
+      viewMonth = now.getMonth();
+      render();
+    });
+
+    render();
+  })();
+</script>
+
+</body>
+</html>
